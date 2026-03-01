@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Qaza Prayer Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 40px;
+            background: #f5f7fa;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            margin: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            cursor: pointer;
+            background: #2980b9;
+            color: white;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Qaza Prayer Calculator</h1>
+
+<p>Enter how many Qaza prayers you have:</p>
+
+<label>Fajr :</label><br>
+<input type="number" id="fajr" min="0" placeholder="0"><br>
+
+<label>Dhuhr :</label><br>
+<input type="number" id="dhuhr" min="0" placeholder="0"><br>
+
+<label>Asr :</label><br>
+<input type="number" id="asr" min="0" placeholder="0"><br>
+
+<label>Maghrib :</label><br>
+<input type="number" id="maghrib" min="0" placeholder="0"><br>
+
+<label>Isha :</label><br>
+<input type="number" id="isha" min="0" placeholder="0"><br>
+
+<label>Witr :</label><br>
+<input type="number" id="witr" min="0" placeholder="0"><br>
+
+<button onclick="calculateQaza()">Calculate Total Qaza</button>
+
+<p id="result"></p>
+
+<script>
+function calculateQaza() {
+    var fajr = parseInt(document.getElementById("fajr").value) || 0;
+    var dhuhr = parseInt(document.getElementById("dhuhr").value) || 0;
+    var asr = parseInt(document.getElementById("asr").value) || 0;
+    var maghrib = parseInt(document.getElementById("maghrib").value) || 0;
+    var isha = parseInt(document.getElementById("isha").value) || 0;
+    var witr = parseInt(document.getElementById("witr").value) || 0;
+
+    var total = fajr + dhuhr + asr + maghrib + isha + witr;
+
+    document.getElementById("result").innerText =
+        "Total Qaza Prayers = " + total;
+}
+</script>
+
+</body>
+</html>
